@@ -6,6 +6,7 @@
 
 ## Using translations in Vue
 
+This is a trick from a [Laracasts discussion](https://laracasts.com/discuss/channels/vue/use-trans-in-vuejs?page=1).
 
 Add the next script to the head of your master blade template:
 
