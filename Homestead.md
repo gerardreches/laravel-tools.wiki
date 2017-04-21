@@ -24,7 +24,35 @@ You are not forced to use Homestead to develop with Laravel, there are other opt
 
 ### _but ..._
 
-But I recommend you to use Homestead, especially if you are a maniac like me when it comes to install a lot stuff in your machine, messing up your perfectly organized directories structure. (I'm not crazy, I swear. Wait... is that an empty folder of an already uninstalled software?)
+But I recommend you to use Homestead, especially if you are a maniac like me when it comes to install a lot stuff in your machine, messing up your perfectly organized directories structure. (I'm not crazy, I swear. Wait... is that an empty folder of an already uninstalled software? I'm going to throw myself out that window.)
+
+While developing with Laravel, **you will need software like PHP, Composer, MySQL and Node**. You will have to install an set up all of these in your own computer. But if you are using Homestead you already have all of these, and at any time you can delete it without leaving any trash, keeping your computer as the first day.
+
+Here is a list of all the included software in Laravel Homestead:
+
++ Ubuntu 16.04
++ Git
++ PHP 7.1
++ Nginx
++ MySQL
++ MariaDB
++ Sqlite3
++ Postgres
++ Composer
++ Node (With Yarn, Bower, Grunt, and Gulp)
++ Redis
++ Memcached
++ Beanstalkd
++ Mailhog
++ ngrok
+
+Isn't that enough to convince you? Here are some other advantages:
+
+You will have the same development environment between computers and between coworkers. So it's difficult to have problems like:
+
+> _"This works on my computer, you must have your environment misconfigured."_
+
+Furthermore, Homestead isn't only a development environment for Laravel, **you can use it for WordPress development or JavaScript development** too. Another goodness is that you can develop simulating a real domain, not the creepy `http://localhost`.
 
 # Homestead.yaml
 
