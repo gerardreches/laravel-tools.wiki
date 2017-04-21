@@ -52,9 +52,25 @@ You will have the same development environment between computers and between cow
 
 > _"This works on my computer, you must have your environment misconfigured."_
 
-Furthermore, Homestead isn't only a development environment for Laravel, **you can use it for WordPress development or JavaScript development** too. Another goodness is that you can develop simulating a real domain, not the creepy `http://localhost`.
+Furthermore, Homestead isn't only a development environment for Laravel, **you can use it for WordPress development or JavaScript development** too.
 
-# Homestead.yaml
+Another goodness is that you can develop simulating a real domain, not the creepy `http://localhost`.
+
+# Installing Homestead
+
+The installation process of Homestead is fully detailed [in the docs](https://laravel.com/docs/5.4/homestead#installation-and-setup), but here I will try to summarize it in a more understandable way.
+
+## Required Software
+
+[Vagrant](https://www.vagrantup.com/) allows you to download and manage preconfigured virtual machines (we will call these **vagrant boxes**), its function is the same as composer or npm, but for virtual machines. To create a new VM, vagrant also needs a VM provider. There are a few VM providers: VirtualBox, VMWare and Parallels. We will be using [VirtualBox](https://www.virtualbox.org/) because it's free and requires less stuff (the others also needs a vagrant plugin).
+
+So, install these software in your machine:
++ Vagrant ([download page](https://www.vagrantup.com/downloads.html))
++ VirtualBox ([download page](https://www.virtualbox.org/wiki/Downloads), link in _VirtualBox 5.1.20 platform packages_ section)
+
+After installation you will need to restart your computer.
+
+## Homestead.yaml
 
 ```
 folders:
