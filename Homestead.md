@@ -4,7 +4,7 @@ You can start using Homestead right now without knowing what it is simply follow
 
 > Laravel Homestead is an official, pre-packaged Vagrant box that provides you a wonderful development environment without requiring you to install PHP, a web server, and any other server software on your local machine. No more worrying about messing up your operating system! Vagrant boxes are completely disposable. If something goes wrong, you can destroy and re-create the box in minutes!
 
-This is the official description of Homestead, but if you don't have any knowledge of vagrant and virtual machines you probably know the same as before reading it. _So..._
+That's the official description for Homestead, but if you don't have any knowledge of vagrant and virtual machines you probably know the same as before reading it. _So..._
 
 ### _... what is Laravel Homestead? ..._
 
@@ -62,13 +62,22 @@ The installation process of Homestead is fully detailed [in the docs](https://la
 
 ## Required Software
 
-[Vagrant](https://www.vagrantup.com/) allows you to download and manage preconfigured virtual machines (we will call these **vagrant boxes**), its function is the same as composer or npm, but for virtual machines. To create a new VM, vagrant also needs a VM provider. There are a few VM providers: VirtualBox, VMWare and Parallels. We will be using [VirtualBox](https://www.virtualbox.org/) because it's free and requires less stuff (the others also needs a vagrant plugin).
+[Vagrant](https://www.vagrantup.com/) allows you to download and manage preconfigured virtual machines (we will call these **vagrant boxes**), its function is the same as composer or npm, but for virtual machines. Laravel Homestead is one of these vagrant boxes. To create a new VM, vagrant also needs a VM provider. There are a few VM providers: VirtualBox, VMWare and Parallels. We will be using [VirtualBox](https://www.virtualbox.org/) because it's free and requires less stuff (the others also needs a vagrant plugin).
 
 So, install these software in your machine:
 + Vagrant ([download page](https://www.vagrantup.com/downloads.html))
 + VirtualBox ([download page](https://www.virtualbox.org/wiki/Downloads), link in _VirtualBox 5.1.20 platform packages_ section)
 
 After installation you will need to restart your computer.
+
+Also I like to have [Git](https://git-scm.com/) installed on my computer, we will need them later. [download page](https://git-scm.com/downloads)
+
+## Download Laravel Homestead
+
+First we have to download the vagrant box for Laravel Homestead. Open your Git Bash console (installed with Git) and run this command:
+```
+vagrant box add laravel/homestead
+```
 
 ## Homestead.yaml
 
