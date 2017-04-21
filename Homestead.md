@@ -28,3 +28,12 @@ sites:
     - map: wordpress-example.dev
       to: /home/vagrant/Wordpress/example
 ```
+
+## Daily usage
+
+Open Sublime Text and save a new file named **.bashrc** in _~/_ with the following content:
+```
+function homestead() {
+    ( cd ~/Homestead && vagrant $* )
+}
+```
