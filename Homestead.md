@@ -1,3 +1,30 @@
+# Introduction
+
+You can start using Homestead right now without knowing what it is simply following the [Laravel Homestead documentation](https://laravel.com/docs/homestead), but if you have some issue while using it (and you will have it at some moment) the fact of understand what is it and how it works can make the difference between being frustrated for several days or solving the issue in some minutes.
+
+> Laravel Homestead is an official, pre-packaged Vagrant box that provides you a wonderful development environment without requiring you to install PHP, a web server, and any other server software on your local machine. No more worrying about messing up your operating system! Vagrant boxes are completely disposable. If something goes wrong, you can destroy and re-create the box in minutes!
+
+This is the official description of Homestead, but if you don't have any knowledge of vagrant and virtual machines you probably know the same as before reading it. _So..._
+
+### _... what is Laravel Homestead? ..._
+
+**Laravel Homestead is a Virtual Machine** (VM) designed as a development environment for Laravel.
+
+### _... what is a Virtual Machine? ..._
+
+A Virtual Machine is another instance of an Operating System (OS) living in your own OS: **another computer inside your computer**. An Ubuntu (Linux) machine in this case.
+
+### _... and why do I have to use it? ..._
+
+You haven't :)
+
+### _wait... what have you said?_
+
+You are not forced to use Homestead to develop with Laravel, there are other options, like XAMPP or MAMP as well as others.
+
+### _but ..._
+
+But I recommend you to use Homestead, especially if you are a maniac like me when it comes to install a lot stuff in your machine, messing up your perfectly organized directories structure. (I'm not crazy, I swear. Wait... is that an empty folder of an already uninstalled software?)
 
 # Homestead.yaml
 
