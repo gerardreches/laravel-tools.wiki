@@ -31,7 +31,7 @@ sites:
 
 ## Daily usage
 
-Open Sublime Text and save a new file named **.bashrc** in _~/_ with the following content:
+Open Sublime Text and save a new file named `.bashrc` in `~/` (it ends up being `~/.bashrc`) with the following content:
 ```
 function homestead() {
     ( cd ~/Homestead && vagrant $* )
