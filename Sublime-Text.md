@@ -5,6 +5,7 @@
 
 ## IDE utilities
 + [PHP Companion](https://github.com/erichard/SublimePHPCompanion)
++ [PhpDoc](https://github.com/SublimeText/PhpDoc)
 
 ## Snippets
 + [Emmet](https://emmet.io)
@@ -13,6 +14,7 @@
 
 ## Syntax Highlighting
 + [Laravel Blade Highlighter](https://github.com/Medalink/laravel-blade)
++ [jQuery](https://github.com/SublimeText/jQuery)
 + [SCSS](https://github.com/MarioRicalde/SCSS.tmbundle)
 + [Vue Syntax Highlight](https://github.com/vuejs/vue-syntax-highlight)
 
