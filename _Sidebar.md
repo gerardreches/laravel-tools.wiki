@@ -1,5 +1,5 @@
 ##### Table of Contents
 1. [Home](Home)
 2. [Homestead](Homestead)
-3. [Sublime Text](Sublime_Text)
-4. [Multilingual applications](MultilingualApplications)
+3. [Sublime Text](Sublime-text)
+4. [Multilingual applications](Multilingual-applications)
