@@ -133,23 +133,23 @@ function homestead() {
 
 ## Prettier Homestead console
 
-```
-$ homestead ssh
+```bash
+homestead ssh
 
-$ sudo apt install zsh
+sudo apt install zsh
 
-$ sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
 
-$ vim ~/.zshrc
+vim ~/.zshrc
 
 # Change
 ZSH_THEME="steeef"
 
 Press ESC, type :wq, press ENTER
 
-$ exit
+exit
 
-$ homestead ssh
+homestead ssh
 
 # The theme should work
 ```
