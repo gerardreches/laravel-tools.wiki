@@ -1,5 +1,5 @@
 1. [Introduction](#introduction)
-1.1 [Required software](#required-software)
+ 1.1 [Required software](#required-software)
 2. [Installing Homestead](#installing-homestead)
 
 
