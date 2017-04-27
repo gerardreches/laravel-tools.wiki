@@ -1,5 +1,5 @@
-1. [Introduction](#Introduction)
-2. [Installing Homestead](#Installing-homestead)
+1. [Introduction](#introduction)
+2. [Installing Homestead](#installing-homestead)
 
 
 # Introduction
