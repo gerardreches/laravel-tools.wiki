@@ -133,7 +133,7 @@ function homestead() {
 
 ## Prettier Homestead console
 
-```bash
+```sh
 homestead ssh
 
 sudo apt install zsh
@@ -142,10 +142,9 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/mas
 
 vim ~/.zshrc
 
-# Change
+# Press I to enter to INSERT mode, and change ZSH_THEME value to "steeef"
 ZSH_THEME="steeef"
-
-Press ESC, type :wq, press ENTER
+# Press ESC, type :wq, press ENTER
 
 exit
 
