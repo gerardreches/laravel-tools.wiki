@@ -90,6 +90,8 @@ First we have to download the vagrant box for Laravel Homestead. Open your Git B
 vagrant box add laravel/homestead
 ```
 
+# Setting up your projects
+
 ## Homestead.yaml
 
 ```
@@ -134,10 +136,13 @@ function homestead() {
 ## Prettier Homestead console
 
 ```sh
+# Enter to you homestead console
 homestead ssh
 
+# Install Zsh
 sudo apt install zsh
 
+# Install Oh My Zsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
 
 vim ~/.zshrc
@@ -146,9 +151,10 @@ vim ~/.zshrc
 ZSH_THEME="steeef"
 # Press ESC, type :wq, press ENTER
 
+# Exit from homestead console and enter again
 exit
-
+exit
 homestead ssh
 
-# The theme should work
+# Now you should see the new theme
 ```
