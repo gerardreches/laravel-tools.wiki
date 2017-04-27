@@ -1,6 +1,9 @@
 1. [Introduction](#introduction)
-    1.1 [Required software](#required-software)
 2. [Installing Homestead](#installing-homestead)
+    + [Required software](#required-software)
+    + [Download Laravel Homestead](#download-laravel-homestead)
+3. [Setting up your projects](#setting-up-your-projects)
+    + [Homestead.yaml](#homestead.yaml)
 
 
 # Introduction
