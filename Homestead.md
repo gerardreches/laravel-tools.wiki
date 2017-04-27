@@ -1,3 +1,7 @@
+1. [Introduction](#Introduction)
+2. [Installing Homestead](#Installing Homestead)
+
+
 # Introduction
 
 You can start using Homestead right now without knowing what it is simply following the [Laravel Homestead documentation](https://laravel.com/docs/homestead), but if you have some issue while using it (and you will have it at some moment) the fact of understand what is it and how it works can make the difference between being frustrated for several days or solving the issue in some minutes.
