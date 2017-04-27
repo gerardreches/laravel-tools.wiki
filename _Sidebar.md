@@ -1,4 +1,4 @@
 ##### Table of Contents
 1. [Home](Home)
-2. [Installation](Installation)
+2. [Homestead](Homestead)
 3. [Configuration](Configuration)
