@@ -3,7 +3,10 @@
     + [Required software](#required-software)
     + [Download Laravel Homestead](#download-laravel-homestead)
 3. [Setting up your projects](#setting-up-your-projects)
-    + [Homestead.yaml](#homestead.yaml)
+    + [Homestead.yaml](#homesteadyaml)
+3. [Make your homestead environment more comfortable](#make-your-homestead-environment-more-comfortable)
+    + [Daily usage](#daily-usage)
+    + [Prettier Homestead console](#prettier-homestead-console)
 
 
 # Introduction
@@ -117,6 +120,8 @@ sites:
       to: /home/vagrant/Wordpress/example
 ```
 
+# Make your homestead environment more comfortable
+
 ## Daily usage
 
 Open Sublime Text and save a new file named `.bashrc` in `~/` (the path ends up being `~/.bashrc`) with the following content:
@@ -124,4 +129,27 @@ Open Sublime Text and save a new file named `.bashrc` in `~/` (the path ends up 
 function homestead() {
     ( cd ~/Homestead && vagrant $* )
 }
+```
+
+## Prettier Homestead console
+
+```
+$ homestead ssh
+
+$ sudo apt install zsh
+
+$ sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
+
+$ vim ~/.zshrc
+
+# Change
+ZSH_THEME="steeef"
+
+Press ESC, type :wq, press ENTER
+
+$ exit
+
+$ homestead ssh
+
+# The theme should work
 ```
