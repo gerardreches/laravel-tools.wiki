@@ -22,15 +22,20 @@ Add the next script to the head of your master blade template:
             }
         ?>
 
-        window.__ = {!! json_encode($translations) !!};
+        window.translations = {!! json_encode($translations) !!};
     </script>
 
 Extend the Vue prototype with the following method (in your `app.js` or `bootstrap.js`):
 
-    Vue.prototype.trans = (key) => {
-        return _.get(window.__, key, key);
-    };
+    // Put that before your components registration.
+    Vue.mixin({
+        methods: {
+            __: function (key) {
+                return _.get(window.translations, key, key);
+            }
+        }
+    });
 
-Then, you can use trans() function in your Vue templates!
+Then, you can use `__('translation-string')` function in your Vue templates!
 
     {{ __('orders.add') }}
