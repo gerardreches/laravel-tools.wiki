@@ -197,7 +197,40 @@ We have to deploy our Laravel project to the server.
 
 ## Create a database
 
-> **NOTE:** You can skip this if your Laravel application doesn't require any database, but this would be an uncommon use case.
+> **NOTE:** You can skip this subsection if your Laravel application doesn't require any database, but that's an uncommon use case.
+
+From your server `root` user, log into the MySQL command line as its `root` user:
+
+```shell
+mysql -u root -p
+```
+
+You will see something like `mysql>` in front of where you type to indicate that you are using the MySQL command line.
+
+Start by creating a new database. You should replace `database_name` with the name you want for your project database. Just make sure to remember it because you'll need it when configuring the Laravel `.env` file.
+
+```sql
+CREATE DATABASE database_name DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+```
+
+To avoid using `root` credentials later, create a new user that will have permissions over this database. Again, remember to replace `database_name` with the name you have choosen in the last command, and also replace 'user_name' and `user_password` with your preferred ones, make sure to use a strong and secure password. You must remember these 3 values for later.
+
+```sql
+GRANT ALL ON database_name.* TO 'user_name'@'localhost' IDENTIFIED BY 'user_password';
+```
+
+Notify the changes to the MySQL server:
+
+```sql
+FLUSH PRIVILEGES;
+```
+
+And exit the MySQL command line typing:
+
+```sql
+EXIT;
+```
+
 # Additional and optional steps
 
 ## Create a user for daily usage
