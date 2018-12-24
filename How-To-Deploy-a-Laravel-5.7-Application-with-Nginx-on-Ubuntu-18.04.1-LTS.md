@@ -106,7 +106,7 @@ Our **LEMP on 18.04** installation comes out of the box with:
 
 ## Laravel Server Requirements
 
-Let's check if we satisfied the **Laravel Server Requirements**:
+Let's check if our server satisfies the **Laravel Server Requirements** [listed on its documentation](https://laravel.com/docs/5.7/installation#installation):
 
 | Requirement             	| Status            	|
 |-------------------------	|-------------------	|
@@ -130,7 +130,7 @@ Open your terminal and access to your Droplet as the default `root` user:
 ssh root@your.droplet.IP.Address
 ```
 
-If you already have a domain pointing to your Droplet (which we have not explained in this tutorial), you can also access to the server using the domain name instead of the server IP:
+If you already have a domain pointing to your Droplet (which we have not explained in this tutorial), you can also access the server using the domain name instead of the server IP:
 
 ```shell
 ssh root@example.com
@@ -158,7 +158,7 @@ sudo apt-get install -y php-mbstring php-xml php-bcmath
 
 > **NOTE:** About the `-y` flag, it's just to avoid having to manually answer "yes" to each installation prompt.
 
-Here are some other packages that you will need in order to set up NGINX, plus some PHP Extensions for image manipulation (_GD Graphics Library_) and different databases (_MySQL_, _PostgreSQL_ and _SQLite_). Install them now:
+Here are some other packages that you will need in order to set up NGINX, plus some PHP Extensions for image manipulation (_GD Graphics Library_) and different databases (_MySQL_, _PostgreSQL_, and _SQLite_). Install them now:
 
 ```shell
 sudo apt install -y php-fpm php-cli php-gd php-mysql php-pgsql php-sqlite
@@ -184,7 +184,7 @@ Install it via `apt-get`. Easy peasy!
 sudo apt-get install -y composer
 ```
 
-> **NOTE:** At the time I wrote this tutorial the installed version from `apt-get` was `composer 1.6.3`, while the Method 2 installed `composer 1.8.0`.
+> **NOTE:** At the time I wrote this tutorial the installed version from `apt-get` was `composer 1.6.3`, while Method 2 installed `composer 1.8.0`.
 
 ### Method 2
 Follow **only** the _Step 2 — Downloading and Installing Composer_ from this [How To Install and Use Composer on Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-composer-on-ubuntu-18-04#step-2-%E2%80%94-downloading-and-installing-composer) tutorial from DigitalOcean.
@@ -192,9 +192,11 @@ Follow **only** the _Step 2 — Downloading and Installing Composer_ from this [
 
 # Step 4: Setting up your Laravel project
 
-## User for daily usage
+# Additional and optional steps
 
-For your daily usage, it's recommended to not use the root user. Just skip _[Step 4 — Setting Up a Basic Firewall](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04#step-4-%E2%80%94-setting-up-a-basic-firewall)_ as it's already configured.
-[Initial Server Setup](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04)
+## Create a user for daily usage
+
+For your daily usage of the server, it is recommended to **not** use the `root` user. You can follow this [Initial Server Setup](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04) tutorial to create a new user, skipping _Step 4 — Setting Up a Basic Firewall_ as it's already configured by our `LEMP on 18.04` installation.
+
 
 
