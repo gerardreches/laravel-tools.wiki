@@ -161,13 +161,13 @@ sudo apt-get install -y php-mbstring php-xml php-bcmath
 Here are some other packages that you will need in order to set up NGINX, plus some PHP Extensions for image manipulation (_GD Graphics Library_) and different databases (_MySQL_, _PostgreSQL_, and _SQLite_). Install them now:
 
 ```shell
-sudo apt install -y php-fpm php-cli php-gd php-mysql php-pgsql php-sqlite
+sudo apt-get install -y php-cli php-gd php-pgsql php-sqlite
 ```
 
-And this ones should be installed before the next step:
+And the next ones, dedicated to File Compression tasks, should be installed before the next step:
 
 ```shell
-sudo apt install -y zip unzip
+sudo apt-get install -y zip unzip php-zip
 ```
 
 ## Install Composer
