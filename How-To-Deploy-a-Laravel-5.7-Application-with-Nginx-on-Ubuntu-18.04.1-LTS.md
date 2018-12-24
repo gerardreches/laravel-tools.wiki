@@ -189,9 +189,15 @@ sudo apt-get install -y composer
 ### Method 2
 Follow **only** the _Step 2 — Downloading and Installing Composer_ from this [How To Install and Use Composer on Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-composer-on-ubuntu-18-04#step-2-%E2%80%94-downloading-and-installing-composer) tutorial from DigitalOcean.
 
-
 # Step 4: Setting up your Laravel project
 
+> **PREREQUISITES:** For this step, I assume that you already have your Laravel project in a repository and that you have enough Git knowledge to clone it from a service like [Github](https://github.com/) or [Bitbucket](https://bitbucket.org/).
+
+We have to deploy our Laravel project to the server.
+
+## Create a database
+
+> **NOTE:** You can skip this if your Laravel application doesn't require any database, but this would be an uncommon use case.
 # Additional and optional steps
 
 ## Create a user for daily usage
