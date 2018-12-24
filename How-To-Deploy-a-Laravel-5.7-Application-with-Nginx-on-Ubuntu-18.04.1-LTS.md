@@ -1,4 +1,4 @@
-# Step 1: DigitalOcean
+# Step 1: Starting with DigitalOcean
 
 Sign up or log in to [DigitalOcean](https://www.digitalocean.com/). I recommend to search for offers and discounts before creating your accounts, so you can get extra credit.
 
@@ -6,27 +6,33 @@ Once you are logged in, go to _Account > Security_, look for the **SSH keys** se
 
 ![Add SSH Key fields](https://github.com/gerardreches/laravel-tools/blob/master/DigitalOcean-adding-ssh-key.JPG)
 
-## Getting your SSH key
+## Get your SSH key
 
-In Windows, you can find your SSH key in `C:\Users\your_user\.ssh\id_rsa.pub`.
+In Windows, you can find your SSH key in `C:\Users\your_user\.ssh\id_rsa.pub`. Google for it if you are using Linux or Mac.
 
 If you don't have that file yet, you can generate it via command line interface:
 
-```console
+```shell
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ```
 
 This command will ask you to enter a filename and a passphrase. Just press enter when it asks you for the filename to leave it with the default value. You can also just press enter for the passphrases, but it's not recommended for security purposes. You can find more info in this [Github Help article](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#generating-a-new-ssh-key).
 
-## Uploading your SSH keys
+## Upload your SSH keys
 
 Copy the content of your own SSH key to its correspondent field on the form. In the **name** field, put something to identify your current computer, for example _laptop_ or _gaming-pc_.
 
 Repeat the process for each computer from where you want to have access to your DigitalOcean server terminal.
 
-# Step 2: Create your server
+# Step 2: Creating your server
 
-## Creating your Droplet
+Now we are ready to start creating our (VPS) in DigitalOcean.
+
+## Creating a project
+
+Inside your DigitalOcean control panel, go to `PROJECTS > New Project` and fill the form. 
+
+## Create a Droplet
 
 Inside your project, press the **Get Started with a Droplet** button.
 
@@ -66,7 +72,7 @@ Up to you. All of them were unchecked in my case.
 ***
 
 ### Add your SSH keys
-This is important to avoid future headaches. If you completed the Step 1 of this guide, your devices will appear here. Just check those that you want to have access to the server.
+This is important to avoid future headaches. If you completed the Step 1 of this tutorial, your devices will appear here. Just check those that you want to have access to the server.
 
 ***
 
@@ -82,16 +88,25 @@ If you have created just one project, it will be already selected. If not, you m
 
 That's all. Press the "Create" button. You will be redirected to the project page and you will see a progress bar of the Droplet installation. Continue reading while it completes its installation.
 
+# Step 3: Installing necessary software
+
+We are going to need some software and packages to have our Laravel application up and running.
+
+First of all, let's see what do we already have by default with the Droplet installation.
+
 ## Installed software
 
-Now you have an
+Our **LEMP on 18.04** installation comes out of the box with:
+
 * Ubuntu 18.04.1 LTS
 * Nginx >= 1.14.0
 * MySQL >= 14.14
 * PHP >= 7.2.10
 * Git >= 2.17.1
 
-Let's check if we satisfied the Laravel Server Requirements:
+## Laravel Server Requirements
+
+Let's check if we satisfied the **Laravel Server Requirements**:
 
 | Requirement             	| Status            	|
 |-------------------------	|-------------------	|
@@ -105,12 +120,81 @@ Let's check if we satisfied the Laravel Server Requirements:
 | JSON PHP Extension      	| Already installed 	|
 | BCMath PHP Extension    	| Not installed     	|
 
-We are missing the Mbstring, XML and BCMath PHP Extensions
+We are missing the Mbstring, XML and BCMath PHP Extensions, so we will need to install them.
+
+## Log into your server as root
+
+Open your terminal and access to your Droplet as the default `root` user:
+
+```shell
+ssh root@your.droplet.IP.Address
+```
+
+If you already have a domain pointing to your Droplet (which we have not explained in this tutorial), you can also access to the server using the domain name instead of the server IP:
+
+```shell
+ssh root@example.com
+```
+
+If you have never done it before and you need more information, check this article: [How to Connect to Droplets with SSH](https://www.digitalocean.com/docs/droplets/how-to/connect-with-ssh/).
+
+## Install missing PHP Extensions
+
+Once you are logged into the server, we are going to install the missing PHP Extensions required by Laravel and some other utils that we will probably need.
+
+First we will run this command to update (not upgrade) our packages list information.
+
+```shell
+sudo apt-get update
+```
+
+> **NOTE:** I know, `sudo` is not required if we are already using the `root` user, but we will be using it in the following commands just in case that you are trying to follow the instructions using a different user than `root`.
+
+Now we are going to install the three missing PHP Extensions required by Laravel:
+
+```shell
+sudo apt-get install -y php-mbstring php-xml php-bcmath
+```
+
+> **NOTE:** About the `-y` flag, it's just to avoid having to manually answer "yes" to each installation prompt.
+
+Here are some other packages that you will need in order to set up NGINX, plus some PHP Extensions for image manipulation (_GD Graphics Library_) and different databases (_MySQL_, _PostgreSQL_ and _SQLite_). Install them now:
+
+```shell
+sudo apt install -y php-fpm php-cli php-gd php-mysql php-pgsql php-sqlite
+```
+
+And this ones should be installed before the next step:
+
+```shell
+sudo apt install -y zip unzip
+```
+
+## Install Composer
+
+As you probably already know, we are going to need [Composer](https://getcomposer.org/) to install our project PHP dependencies.
+
+I propose you two different methods to install Composer. I recommend the first one if you want a fast and simple installation, and the second one if you want the latest Composer version available. Personally, I used the first method. **Don't use both methods**.
+
+### Method 1
+
+Install it via `apt-get`. Easy peasy!
+
+```shell
+sudo apt-get install -y composer
+```
+
+> **NOTE:** At the time I wrote this tutorial the installed version from `apt-get` was `composer 1.6.3`, while the Method 2 installed `composer 1.8.0`.
+
+### Method 2
+Follow **only** the _Step 2 — Downloading and Installing Composer_ from this [How To Install and Use Composer on Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-composer-on-ubuntu-18-04#step-2-%E2%80%94-downloading-and-installing-composer) tutorial from DigitalOcean.
 
 
-Initial Server Setup
-https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04
+# Step 4: Setting up your Laravel project
 
-Install composer (Step 1 and 2)
-https://www.digitalocean.com/community/tutorials/how-to-install-and-use-composer-on-ubuntu-18-04
+## User for daily usage
+
+For your daily usage, it's recommended to not use the root user. Just skip _[Step 4 — Setting Up a Basic Firewall](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04#step-4-%E2%80%94-setting-up-a-basic-firewall)_ as it's already configured.
+[Initial Server Setup](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04)
+
 
