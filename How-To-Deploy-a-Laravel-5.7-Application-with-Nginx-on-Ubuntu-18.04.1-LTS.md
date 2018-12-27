@@ -127,7 +127,7 @@ We are missing the Mbstring, XML and BCMath PHP Extensions, so we will need to i
 Open your terminal and access to your Droplet as the default `root` user:
 
 ```shell
-ssh root@your.droplet.IP.Address
+ssh root@your.droplet.IP.address
 ```
 
 If you already have a domain pointing to your Droplet (which we have not explained in this tutorial), you can also access the server using the domain name instead of the server IP:
@@ -189,11 +189,9 @@ sudo apt-get install -y composer
 ### Method 2
 Follow **only** the _Step 2 — Downloading and Installing Composer_ from this [How To Install and Use Composer on Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-composer-on-ubuntu-18-04#step-2-%E2%80%94-downloading-and-installing-composer) tutorial from DigitalOcean.
 
-# Step 4: Setting up your Laravel project
+# Step 4: Setting up your Laravel project on the server
 
 > **PREREQUISITES:** For this step, I assume that you already have your Laravel project in a repository and that you have enough Git knowledge to clone it from a service like [Github](https://github.com/) or [Bitbucket](https://bitbucket.org/).
-
-We have to deploy our Laravel project to the server.
 
 ## Create a database
 
@@ -207,16 +205,16 @@ mysql -u root -p
 
 You will see something like `mysql>` in front of where you type to indicate that you are using the MySQL command line.
 
-Start by creating a new database. You should replace `database_name` with the name you want for your project database. Just make sure to remember it because you'll need it when configuring the Laravel `.env` file.
+Start by creating a new database. You should replace `example_db` with the name you want for your project database. Just make sure to remember it because you'll need it when configuring the Laravel `.env` file.
 
 ```sql
-CREATE DATABASE database_name DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+CREATE DATABASE example_db DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;
 ```
 
-To avoid using `root` credentials later, create a new user that will have permissions over this database. Again, remember to replace `database_name` with the name you have choosen in the last command, and also replace 'user_name' and `user_password` with your preferred ones, make sure to use a strong and secure password. You must remember these 3 values for later.
+To avoid using `root` credentials later, create a new user that will have permissions over this database. Again, remember to replace `example_db` with the database name you have chosen in the last command, and also replace 'example_user' and `example_password` with your preferred ones, make sure to use a strong and secure password. You must remember these 3 values for later.
 
 ```sql
-GRANT ALL ON database_name.* TO 'user_name'@'localhost' IDENTIFIED BY 'user_password';
+GRANT ALL ON example_db.* TO 'example_user'@'localhost' IDENTIFIED BY 'example_password';
 ```
 
 Notify the changes to the MySQL server:
@@ -229,6 +227,74 @@ And exit the MySQL command line typing:
 
 ```sql
 EXIT;
+```
+
+## Clone your repository
+
+> **NOTE:** Your project folders should be placed under `/var/www/` in your server.
+
+Now it's time to clone your repository. You should already know from where you can obtain your `repository_URL`, also remember to replace `example` with the directory name you want for your project.
+
+```shell
+git clone repository_URL /var/www/example
+```
+
+Remember the directory name that you have choosen, you will need it in the next steps.
+
+## Set up the `.env` file
+
+> **NOTE:** Each Laravel project comes with a `.env.example` file tracked by Git and a `.env` file included in your project `.gitignore` file. Since you have cloned the project from your repository, you must have a `.env.example` file and no `.env` file.
+
+Create a copy of the `.env.example` file while renaming it to `.env`. You **must** replace `example` with the directory name that you have chosen before (do **not** replace the `.env.example` part):
+
+```shell
+sudo cp /var/www/example/.env.example /var/www/example/.env
+```
+
+Now that we have our new `.env` file, we are going to edit it from the command line interface using the nano editor, but you can use a different editor if you know what you are doing. Again, remember to replace `example` with your directory name.
+
+```shell
+sudo nano /var/www/example/.env
+```
+
+The file has a lot of _key=value_ pairs, but in this tutorial we will just care about the ones related to the server configuration.
+* `APP_NAME`: Not required for the server configuration, but you change it now to your application name.
+* `APP_ENV`: The current environment for the application. Change it to `production` (or to `staging` if that's your use case).
+* `APP_DEBUG`: Change it to `false` for production purposes, or leave it as `true` if it's for staging purposes.
+* `APP_URL`: The URL to your server IP address or domain name. Don't use `https://` instead of `http://`, because you don't have an SSL certificate installed yet.
+* `DB_DATABASE`: The database name you've chosen in the previous database step.
+* `DB_USERNAME`: The database username you've chosen in the previous database step.
+* `DB_PASSWORD`: The database username password you've chosen in the previous database step.
+
+Here is an example of how these variables would look for this example:
+
+```
+APP_NAME=Example
+APP_ENV=production
+APP_KEY=
+APP_DEBUG=false
+APP_URL=http://your.droplet.IP.address
+
+LOG_CHANNEL=stack
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=example_db
+DB_USERNAME=example_user
+DB_PASSWORD=example_password
+
+# OTHER KEY-VALUE PAIRS THAT YOU JUST NEED TO EDIT IF YOUR APPLICATION REQUIRES IT.
+```
+
+The `APP_KEY` needs to be set with an _artisan_ command, but you have to install the project dependencies before you can use it.
+
+```shell
+composer install -d /var/www/example
+```
+
+```shell
+php artisan key:generate
 ```
 
 # Additional and optional steps
