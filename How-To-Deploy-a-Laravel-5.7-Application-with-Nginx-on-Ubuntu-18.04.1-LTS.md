@@ -200,7 +200,7 @@ Follow **only** the _Step 2 — Downloading and Installing Composer_ from this [
 From your server `root` user, log into the MySQL command line as its `root` user:
 
 ```shell
-mysql -u root -p
+mysql -u root
 ```
 
 You will see something like `mysql>` in front of where you type to indicate that you are using the MySQL command line.
@@ -239,7 +239,7 @@ Now it's time to clone your repository. You should already know from where you c
 git clone repository_URL /var/www/example
 ```
 
-Remember the directory name that you have choosen, you will need it in the next steps.
+Remember the directory name that you have chosen, you will need it in the next steps.
 
 ## Set up the `.env` file
 
@@ -358,11 +358,12 @@ sudo ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/
 ```
 
 ```shell
-sudo unlink /etc/nginx/sites-enabled/default
+sudo unlink /etc/nginx/sites-enabled/digitalocean
 ```
 
 ```shell
-sudo systemctl reload nginx
+sudo systemctl stop apache2.service
+sudo systemctl restart nginx
 ```
 
 # Additional and optional steps
