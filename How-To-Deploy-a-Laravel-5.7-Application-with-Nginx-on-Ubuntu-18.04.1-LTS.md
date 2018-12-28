@@ -257,7 +257,7 @@ Now that we have our new `.env` file, we are going to edit it from the command l
 sudo nano /var/www/example/.env
 ```
 
-The file has a lot of _key=value_ pairs, but in this tutorial we will just care about the ones related to the server configuration.
+The file has a lot of _key=value_ pairs, but in this tutorial, we will just care about the ones related to the server configuration.
 * `APP_NAME`: Not required for the server configuration, but you change it now to your application name.
 * `APP_ENV`: The current environment for the application. Change it to `production` (or to `staging` if that's your use case).
 * `APP_DEBUG`: Change it to `false` for production purposes, or leave it as `true` if it's for staging purposes.
@@ -287,14 +287,82 @@ DB_PASSWORD=example_password
 # OTHER KEY-VALUE PAIRS THAT YOU JUST NEED TO EDIT IF YOUR APPLICATION REQUIRES IT.
 ```
 
-The `APP_KEY` needs to be set with an _artisan_ command, but you have to install the project dependencies before you can use it.
+The `APP_KEY` needs to be set with an _artisan_ command, but you have to install the project dependencies before you can use it. We are going to use _Composer_ for that. Once more, remember to replace `example` with your project directory name.
+
+Install your project dependencies:
 
 ```shell
 composer install -d /var/www/example
 ```
 
+Then generate a new key for your application:
+
 ```shell
-php artisan key:generate
+php /var/www/example/artisan key:generate
+```
+
+At this point, our project should be ready to work. We just need one last step.
+
+# Step 5: Configuring NGINX
+
+Use the following command to generate a copy of the default NGINX site configuration file at the same time as you are renaming it with your project or domain name:
+
+```shell
+sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/example.com
+```
+
+Now open the new file to edit it...
+
+```shell
+sudo nano /etc/nginx/sites-available/example.com
+```
+
+... and replace all of its contents with the next code:
+
+```
+server {
+    listen 80;
+    listen [::]:80;
+    
+    # Replace example with your project directory name
+    root /var/www/example/public;
+
+    index index.php index.html index.htm;
+
+    # Replace your.droplet.IP.address with your droplet IP address
+    server_name your.droplet.IP.address;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        # You will have to check your PHP version and change the php7.2 part if required.
+        fastcgi_pass unix:/var/run/php/php7.2-fpm.sock;
+    }
+
+    location ~ /\.ht {
+        deny all;
+    }
+}
+```
+
+Once you are done, exit with `Ctrl + X`, press `Y` to save the changes and then press `ENTER` to confirm the filename.
+
+> **TIP:** You can use `sudo nginx -t` to check if the syntax is correct or if you have a format error in the file.
+
+
+```shell
+sudo ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/
+```
+
+```shell
+sudo unlink /etc/nginx/sites-enabled/default
+```
+
+```shell
+sudo systemctl reload nginx
 ```
 
 # Additional and optional steps
