@@ -305,7 +305,21 @@ At this point, our project should be ready to work. We just need one last step.
 
 # Step 5: Configuring NGINX
 
-Use the following command to generate a copy of the default NGINX site configuration file at the same time as you are renaming it with your project or domain name:
+We are going to configure NGINX as the last step to deploy your Laravel project, but before that we are going to grant permissions to some project's folders; otherwise your Laravel application could not work as expected.
+
+Both `storage` and `bootstrap/cache` need to be readable, writable and executable by the server. Let's change their ownership to the *www-data* group.
+
+```shell
+sudo chgrp -R www-data /var/www/example/storage /var/www/example/bootstrap/cache
+```
+
+Then grant all permissions to the group for these folders and their subfolders.
+
+```shell
+sudo chmod -R ug+rwx /var/www/example/storage /var/www/example/bootstrap/cache
+```
+
+Now, let's return to NGINX configuration. Use the following command to generate a copy of the default NGINX site configuration file at the same time as you rename it with your project or domain name:
 
 ```shell
 sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/example.com
@@ -317,7 +331,7 @@ Now open the new file to edit it...
 sudo nano /etc/nginx/sites-available/example.com
 ```
 
-... and replace all of its contents with the next code:
+... and replace all its contents with the next code:
 
 ```
 server {
