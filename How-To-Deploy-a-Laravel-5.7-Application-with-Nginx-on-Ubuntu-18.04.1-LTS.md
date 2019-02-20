@@ -1,3 +1,11 @@
+# Index
+
+* [Step 1: Starting with DigitalOcean](https://github.com/gerardreches/laravel-tools/wiki/How-To-Deploy-a-Laravel-5.7-Application-with-Nginx-on-Ubuntu-18.04.1-LTS/_edit#step-1-starting-with-digitalocean)
+* [Step 2: Creating your server](https://github.com/gerardreches/laravel-tools/wiki/How-To-Deploy-a-Laravel-5.7-Application-with-Nginx-on-Ubuntu-18.04.1-LTS/_edit#step-2-creating-your-server)
+* [Step 3: Installing necessary software](https://github.com/gerardreches/laravel-tools/wiki/How-To-Deploy-a-Laravel-5.7-Application-with-Nginx-on-Ubuntu-18.04.1-LTS/_edit#step-3-installing-necessary-software)
+* [Step 4: Setting up your Laravel project on the server](https://github.com/gerardreches/laravel-tools/wiki/How-To-Deploy-a-Laravel-5.7-Application-with-Nginx-on-Ubuntu-18.04.1-LTS/_edit#step-4-setting-up-your-laravel-project-on-the-server)
+* [Step 5: Configuring NGINX](https://github.com/gerardreches/laravel-tools/wiki/How-To-Deploy-a-Laravel-5.7-Application-with-Nginx-on-Ubuntu-18.04.1-LTS/_edit#step-5-configuring-nginx)
+
 # Step 1: Starting with DigitalOcean
 
 Sign up or log in to [DigitalOcean](https://www.digitalocean.com/). I recommend to search for offers and discounts before creating your accounts, so you can get extra credit.
